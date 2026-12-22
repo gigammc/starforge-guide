@@ -1,0 +1,35 @@
+/* Starforge V4 - additive shipboard interface; existing animation logic preserved */
+:root{--sf4-cyan:#70dfff;--sf4-border:rgba(95,201,245,.34)}
+body{background:radial-gradient(ellipse at 50% -10%,#102b46 0%,#050d19 57%,#030710 100%);}
+#sf4-stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.65}
+body>header,body>main,body>footer{position:relative;z-index:1}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(60,140,200,.018) 6px 7px);opacity:.5}
+.top{border-bottom:1px solid var(--sf4-border);box-shadow:0 6px 35px #0008,inset 0 -1px #6edcff1c;background:linear-gradient(180deg,#071525f5,#081a2bf0)}
+.top::before{content:'SF / BRIDGE INTERFACE';position:absolute;right:max(5%,calc((100vw - 1200px)/2));bottom:2px;color:#527b96;font-size:8px;letter-spacing:.2em;pointer-events:none}
+.top nav a{padding:7px 12px;border:1px solid transparent;border-radius:4px;text-transform:uppercase;letter-spacing:.1em;font-size:11px;transition:background .2s,border-color .2s,color .2s}
+.top nav a:hover,.top nav a.sf4-current{border-color:var(--sf4-border);background:#16334b;color:#bceeff;box-shadow:inset 0 -2px #65d8ff}
+main{position:relative}
+.hero,.section{position:relative;margin:16px 0;padding-left:22px!important;padding-right:22px!important;border:1px solid var(--sf4-border)!important;border-radius:6px;background:linear-gradient(140deg,rgba(10,27,45,.92),rgba(4,13,26,.88));box-shadow:0 14px 38px #0006,inset 0 1px #90e9ff14;overflow:hidden}
+.hero::before,.section::before{content:'';position:absolute;top:0;left:0;width:54px;height:2px;background:#7ce6ff;box-shadow:0 0 14px #64cfff}
+.hero::after,.section::after{content:'';position:absolute;right:0;bottom:0;width:24px;height:24px;border-right:2px solid #6bdcff;border-bottom:2px solid #6bdcff;pointer-events:none;opacity:.75}
+.hero{margin-top:20px;padding-top:16px!important;padding-bottom:18px!important}
+.section{padding-top:25px!important;padding-bottom:28px!important;scroll-margin-top:95px}
+.eyebrow{font-family:Consolas,'Courier New',monospace;font-size:10px;letter-spacing:.22em}
+h1,h2,h3{letter-spacing:.02em}
+.section h2{color:#d6f5ff;text-shadow:0 0 18px #3eafe63b}
+.heading p,.panel p{font-size:13px}
+.cards,.guide-grid{gap:12px}
+.panel,.ship-card,.sf-ship-card,.link-card{position:relative;border:1px solid #315773!important;border-radius:5px!important;background:linear-gradient(150deg,#10263aef,#081626f0)!important;box-shadow:inset 0 1px #8ee5ff14;transition:border-color .2s,box-shadow .2s,transform .2s}
+.panel::before,.ship-card::before,.sf-ship-card::before{content:'';position:absolute;top:0;left:0;width:24px;height:2px;background:#67d8ff;z-index:2;pointer-events:none}
+.panel:hover,.ship-card:hover,.sf-ship-card:hover,.link-card:hover{border-color:#65d5fa!important;box-shadow:0 0 25px #38b9f021,inset 0 1px #a5eaff22}
+.ship-image,.sf-ship-media{background:radial-gradient(ellipse at center,#1a405b,#06101d)!important}
+.filters{padding:12px;background:#071727aa;border:1px solid #294d67;border-radius:5px}
+input,select,button,.actions a{border-radius:4px!important}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #7bdfff;outline-offset:2px}
+.sf4-status{max-width:1200px;margin:12px auto 0;padding:7px 24px;display:flex;gap:14px;align-items:center;justify-content:space-between;color:#83b5d1;font:10px Consolas,monospace;letter-spacing:.1em}
+.sf4-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#63e7bf;box-shadow:0 0 10px #63e7bf;margin-right:8px;animation:sf4-pulse 2.8s infinite}
+.sf4-line{flex:1;height:1px;background:linear-gradient(90deg,#2c688b,transparent)}
+@keyframes sf4-pulse{50%{opacity:.35}}
+footer{border-top:1px solid #294d67;padding-top:15px}
+@media(max-width:720px){.hero,.section{padding-left:12px!important;padding-right:12px!important;margin:10px 0}.sf4-status{padding:7px 14px;flex-wrap:wrap}.top::before{display:none}.top nav a{padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){.sf4-dot{animation:none}*{scroll-behavior:auto!important}}
