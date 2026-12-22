@@ -1,0 +1,16 @@
+/* Station visuals: preserve existing V6 buttons and cards */
+#station-grid .panel{overflow:hidden;position:relative}
+#station-grid .sf-station-image{display:block;width:100%;height:clamp(145px,17vw,235px);padding:0;margin:0 0 16px;border:1px solid #286485;border-radius:6px;background:#071827;cursor:zoom-in;overflow:hidden;position:relative}
+#station-grid .sf-station-image[hidden]{display:none}
+#station-grid .sf-station-image:after{content:'SCAN / IMAGE ARCHIVE';position:absolute;bottom:8px;left:10px;font:10px Consolas,monospace;letter-spacing:.13em;color:#a8e8ff;text-shadow:0 1px 5px #000;background:#061521c9;padding:5px 8px}
+#station-grid .sf-station-image img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .35s ease,filter .35s ease}
+#station-grid .sf-station-image:hover img{transform:scale(1.035);filter:brightness(1.13)}
+#station-grid .sf-station-image:focus-visible{outline:2px solid #9deeff;outline-offset:3px}
+.sf-station-photo{width:min(980px,calc(100vw - 28px));max-height:90vh;padding:14px;background:#081827;color:#d9f3ff;border:1px solid #4b9fc2;border-radius:8px;box-shadow:0 30px 90px #000c}
+.sf-station-photo::backdrop{background:#010710d9;backdrop-filter:blur(5px)}
+.sf-station-photo-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 4px 12px;color:#8ee4ff;font:600 14px Consolas,monospace}
+.sf-station-photo-head button{font-size:26px;color:#b9edff;background:#13344b;border:1px solid #4b9fc2;cursor:pointer;min-width:40px}
+.sf-station-photo>img{display:block;max-width:100%;width:100%;max-height:70vh;object-fit:contain;background:#030d19}
+.sf-station-photo>p{font:11px Consolas,monospace;color:#86aebf}
+.sf-station-detail-image{display:block;width:100%;max-height:330px;object-fit:contain;background:#061322;border:1px solid #2b6485;border-radius:5px;margin:12px 0}
+@media(prefers-reduced-motion:reduce){#station-grid .sf-station-image img{transition:none!important}}

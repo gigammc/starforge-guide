@@ -1,0 +1,20 @@
+/* STARFORGE V7 / Automotive-inspired ship spec cards */
+#ship-grid .ship-card{display:flex;flex-direction:column;gap:8px;min-width:0;background:linear-gradient(145deg,#10283aef,#071521f7);border:1px solid #28546e;box-shadow:inset 0 1px #ffffff0b,0 12px 30px #0004}
+#ship-grid .ship-card h3{margin:2px 0 0;font-size:clamp(1.2rem,2vw,1.55rem);letter-spacing:.025em}
+#ship-grid .ship-card .type{align-self:flex-start;border:1px solid #326681;border-radius:4px;padding:4px 8px;background:#0b3047;color:#9ce7ff;font:11px Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}
+#ship-grid .ship-card .ship-image{height:180px;min-height:180px;overflow:hidden;background:radial-gradient(ellipse at center,#1d4764,#061522 76%);border-bottom:1px solid #326681}
+#ship-grid .ship-card .ship-image img{width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
+#ship-grid .ship-card:hover .ship-image img{transform:scale(1.045)}
+.sf7-summary{display:grid;gap:10px;flex:1}.sf7-summary-role{margin:0;color:#9bc6dc;font-size:13px}
+.sf7-card-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sf7-field{display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px 11px;background:#071e2fd9;border:1px solid #244c65;border-radius:5px}
+.sf7-field small{font:10px Consolas,monospace;letter-spacing:.07em;color:#78a9c2;text-transform:uppercase}.sf7-field strong{font-size:clamp(12px,1.2vw,16px);color:#e2f6ff;overflow-wrap:anywhere;font-weight:650}
+#ship-grid .sf-details-btn,#ship-grid .sf7-open{margin-top:auto;min-height:42px;width:100%;border:1px solid #3997c1;border-radius:5px;background:linear-gradient(100deg,#145078,#0c304b);color:#e0f8ff;cursor:pointer;font:600 12px Consolas,monospace;letter-spacing:.06em}
+#ship-grid .sf-details-btn:hover,#ship-grid .sf7-open:hover{background:#1b6387;box-shadow:0 0 16px #2cbbff33}
+#sf7-dossier{width:min(980px,calc(100vw - 24px));max-height:90vh;padding:0;overflow:auto;background:#061523;color:#e5f7ff;border:1px solid #4d9ac0;border-radius:12px;box-shadow:0 25px 100px #000c,0 0 40px #2aa7dd22}
+#sf7-dossier::backdrop{background:#010710d9;backdrop-filter:blur(8px)}.sf7-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:11px 18px;background:#0b2c43;border-bottom:1px solid #36728e;color:#87dcff;font:11px Consolas,monospace;letter-spacing:.1em}
+.sf7-close{background:#0b2132;color:#d4f4ff;border:1px solid #427c98;border-radius:5px;min-width:38px;min-height:35px;font-size:24px;cursor:pointer}
+.sf7-content{padding:clamp(14px,3vw,26px)}.sf7-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center}.sf7-media{height:260px;display:grid;place-items:center;overflow:hidden;border:1px solid #27516b;border-radius:8px;background:radial-gradient(ellipse,#1c3e55,#071523 75%)}.sf7-media img{width:100%;height:100%;object-fit:contain}.sf7-intro-text h2{font-size:clamp(25px,4vw,42px);margin:10px 0}.sf7-overline{font:11px Consolas,monospace;color:#69d8ff;letter-spacing:.1em}.sf7-role{font-size:18px;color:#a6eaff;font-weight:600}.sf7-desc{color:#a7c7d7;line-height:1.55}
+.sf7-section-title{font:600 13px Consolas,monospace;color:#81dfff;letter-spacing:.11em;text-transform:uppercase;border-bottom:1px solid #2b5d77;padding-bottom:10px;margin:26px 0 13px}.sf7-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.sf7-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sf7-disclaimer{margin:22px 0 0;color:#86aabd;font-size:12px;line-height:1.6;border-left:3px solid #287b9e;padding-left:12px}
+#sf7-dossier button:focus-visible,#ship-grid button:focus-visible{outline:2px solid #b1efff;outline-offset:3px}
+@media(max-width:680px){.sf7-intro{grid-template-columns:1fr}.sf7-media{height:210px}.sf7-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.sf7-specs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#ship-grid .ship-card .ship-image img{transition:none!important}}

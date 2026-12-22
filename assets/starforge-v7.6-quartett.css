@@ -1,0 +1,17 @@
+/* V7.6: additive Quartett layout for existing V7.5 technical dossier */
+#sf75-modal.sf76-ready {width:min(980px,96vw);max-width:980px;max-height:92vh;}
+#sf75-modal .sf76-card{position:relative;display:grid;grid-template-columns:minmax(210px,42%) minmax(0,1fr);gap:18px;padding:18px;border:2px solid #477f9b;border-radius:16px;background:linear-gradient(145deg,#102b41,#071522);box-shadow:inset 0 0 0 1px #163f55,0 12px 30px #0005;color:#e5f7ff;margin:8px 0 22px;}
+#sf75-modal .sf76-visual{min-width:0;display:flex;flex-direction:column;gap:10px;}
+#sf75-modal .sf76-picture{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #396780;border-radius:10px;background:#08121f;}
+#sf75-modal .sf76-picture img{width:100%;height:100%;object-fit:contain;display:block;}
+#sf75-modal .sf76-kicker{font:700 11px/1.3 system-ui;letter-spacing:.18em;color:#74d7fa;}
+#sf75-modal .sf76-title{font:800 clamp(21px,3vw,34px)/1.1 system-ui;margin:0;color:#f1fbff;overflow-wrap:anywhere;}
+#sf75-modal .sf76-role{color:#aac9d9;font-size:13px;margin:0;}
+#sf75-modal .sf76-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start;}
+#sf75-modal .sf76-stat{border:1px solid #2b536c;border-radius:9px;background:#0b2132;padding:11px 9px;min-width:0;}
+#sf75-modal .sf76-stat small{display:block;color:#9eb9c8;font-size:11px;margin-bottom:5px;}
+#sf75-modal .sf76-stat strong{display:block;color:#e4faff;font-size:clamp(14px,1.8vw,20px);overflow-wrap:anywhere;}
+#sf75-modal .sf76-info{grid-column:1/-1;color:#99b9c9;font-size:12px;border-top:1px solid #24445a;padding-top:10px;}
+#sf75-modal.sf76-ready .sf75-hero,#sf75-modal.sf76-ready .sf75-highlights{display:none!important;}
+#sf75-modal .sf76-full-label{margin:0 0 8px;color:#75d3f4;font-size:12px;letter-spacing:.12em;text-transform:uppercase;}
+@media(max-width:650px){#sf75-modal .sf76-card{grid-template-columns:1fr;padding:12px;gap:12px;}#sf75-modal .sf76-picture{aspect-ratio:16/9;}#sf75-modal .sf76-info{grid-column:1;}#sf75-modal .sf76-values{grid-template-columns:repeat(2,minmax(0,1fr));}}

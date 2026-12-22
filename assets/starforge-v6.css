@@ -1,0 +1,14 @@
+/* STARFORGE V6 / interactive terminal layer */
+.sf6-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 16px;padding:10px 12px;border:1px solid #285a78;background:linear-gradient(100deg,#071d30e8,#0b2c3dd9);box-shadow:inset 3px 0 #46bce5;color:#a6d9eb;font:11px Consolas,monospace}
+.sf6-toolbar-label{letter-spacing:.1em;color:#74d7fa;margin-right:auto}.sf6-toolbar-count{color:#c4eaf5}
+.sf6-toolbar button,.sf6-compare-btn,.sf6-station-btn{font:11px Consolas,monospace;letter-spacing:.04em;border:1px solid #3c88a9;background:#123b55;color:#c5f3ff;border-radius:3px;padding:9px 13px;cursor:pointer;transition:background .2s,box-shadow .2s,transform .2s}
+.sf6-toolbar button:hover:not(:disabled),.sf6-compare-btn:hover,.sf6-station-btn:hover{background:#236080;box-shadow:0 0 15px #3dcfff44;transform:translateY(-1px)}
+.sf6-toolbar button:disabled{opacity:.42;cursor:not-allowed}.sf6-compare-btn[aria-pressed=true]{border-color:#6ce4b5;background:#145244;color:#b5ffe1}
+.sf6-compare-btn{width:100%;margin-top:7px}.sf6-station-btn{margin-top:14px;max-width:100%}
+.sf6-dialog{width:min(840px,calc(100vw - 24px));max-height:85vh;overflow:auto;background:#081827;color:#d9f3ff;border:1px solid #4b9fc2;border-radius:7px;padding:0;box-shadow:0 25px 100px #000b,0 0 45px #35bfff25}
+.sf6-dialog::backdrop{background:#010710d9;backdrop-filter:blur(6px)}.sf6-dialog-head{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:#0c3046;border-bottom:1px solid #376f8b;font:11px Consolas,monospace;color:#85e0ff;letter-spacing:.12em}
+.sf6-x{background:transparent;color:#b9efff;border:1px solid #376f8b;font-size:22px;cursor:pointer;min-width:36px;min-height:32px}.sf6-dialog-body{padding:22px}.sf6-dialog-body h2{margin:8px 0 14px}.sf6-kicker{font:11px Consolas,monospace;color:#7ce2ff}.sf6-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.sf6-compare-entry{min-width:0;border:1px solid #2c617e;background:#0c2638;padding:12px}.sf6-compare-entry img{width:100%;height:175px;object-fit:contain;background:#071525}.sf6-compare-entry h3{margin:10px 0 5px}.sf6-note{font-size:12px;color:#91b8ca;margin-top:18px}
+.sf6-quiet .ship-card::after,.sf6-quiet .hero #sf-battle::after{animation:none!important;opacity:.1!important}.sf6-quiet .ship-card img{transition:none!important}
+.sf6-dialog button:focus-visible,.sf6-toolbar button:focus-visible,.sf6-compare-btn:focus-visible,.sf6-station-btn:focus-visible{outline:2px solid #a3ecff;outline-offset:3px}
+@media(max-width:600px){.sf6-toolbar-label{width:100%}.sf6-toolbar-count{margin-right:auto}.sf6-compare-grid{grid-template-columns:1fr}.sf6-dialog-body{padding:14px}}
+@media(prefers-reduced-motion:reduce){.sf6-toolbar button,.sf6-compare-btn,.sf6-station-btn{transition:none!important;transform:none!important}}

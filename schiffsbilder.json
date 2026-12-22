@@ -1,0 +1,87 @@
+[
+    {
+        "name":  "Prospector",
+        "eveOriginal":  "Venture",
+        "image":  "bilder/schiffe/prospector.jpg"
+    },
+    {
+        "name":  "Excavator",
+        "eveOriginal":  "Procurer",
+        "image":  "bilder/schiffe/excavator.jpg"
+    },
+    {
+        "name":  "Harvester",
+        "eveOriginal":  "Prospect",
+        "image":  "bilder/schiffe/harvester.jpg"
+    },
+    {
+        "name":  "Titanforge",
+        "eveOriginal":  "Hulk",
+        "image":  "bilder/schiffe/titanforge.jpg"
+    },
+    {
+        "name":  "Vanguard",
+        "eveOriginal":  "Retriever",
+        "image":  "bilder/schiffe/vanguard.jpg"
+    },
+    {
+        "name":  "Nomad",
+        "eveOriginal":  "Wreathe",
+        "image":  "bilder/schiffe/nomad.jpg"
+    },
+    {
+        "name":  "Courier",
+        "eveOriginal":  "Badger",
+        "image":  "bilder/schiffe/courier.jpg"
+    },
+    {
+        "name":  "Colossus",
+        "eveOriginal":  "Bustard",
+        "image":  "bilder/schiffe/colossus.jpg"
+    },
+    {
+        "name":  "Atlas",
+        "eveOriginal":  "",
+        "image":  "bilder/schiffe/atlas.jpg"
+    },
+    {
+        "name":  "Sparrow",
+        "eveOriginal":  "Slasher",
+        "image":  "bilder/schiffe/sparrow.jpg"
+    },
+    {
+        "name":  "Falcon",
+        "eveOriginal":  "Rifter",
+        "image":  "bilder/schiffe/falcon.jpg"
+    },
+    {
+        "name":  "Guardian",
+        "eveOriginal":  "Thrasher",
+        "image":  "bilder/schiffe/guardian.jpg"
+    },
+    {
+        "name":  "Crusader",
+        "eveOriginal":  "Caracal",
+        "image":  "bilder/schiffe/crusader.jpg"
+    },
+    {
+        "name":  "Sentinel",
+        "eveOriginal":  "",
+        "image":  "bilder/schiffe/sentinel.jpg"
+    },
+    {
+        "name":  "Bastion",
+        "eveOriginal":  "",
+        "image":  "bilder/schiffe/bastion.jpg"
+    },
+    {
+        "name":  "Inquisitor",
+        "eveOriginal":  "",
+        "image":  "bilder/schiffe/inquisitor.jpg"
+    },
+    {
+        "name":  "Enforcer",
+        "eveOriginal":  "Hurricane",
+        "image":  "bilder/schiffe/enforcer.jpg"
+    }
+]

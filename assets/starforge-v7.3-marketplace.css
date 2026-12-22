@@ -1,0 +1,34 @@
+/* STARFORGE V7.3 - marketplace layout */
+#station-grid.cards,#ship-grid.cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;align-items:stretch}
+#station-grid .sf73-listing,#ship-grid .sf73-listing{min-width:0!important;width:auto!important;max-width:none!important;display:flex!important;flex-direction:column!important;gap:12px!important;padding:14px!important;border:1px solid rgba(95,177,221,.34)!important;border-radius:12px!important;background:linear-gradient(160deg,rgba(18,39,62,.97),rgba(7,19,35,.97))!important;box-shadow:0 12px 32px #0005!important;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#station-grid .sf73-listing:hover,#ship-grid .sf73-listing:hover{transform:translateY(-3px);border-color:#65caff!important;box-shadow:0 16px 38px #0008,0 0 20px #2b9ec91f!important}
+#station-grid .sf73-photo{display:block!important;order:-2;width:100%!important;height:auto!important;aspect-ratio:16/9!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;border-radius:8px!important;border:1px solid #376583!important;background:#071321!important;position:relative}
+#station-grid .sf73-photo img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important;transition:transform .25s ease;background:#081522}
+#station-grid .sf73-photo:hover img{transform:scale(1.035)}
+#station-grid .sf73-photo::after{content:none!important}
+#station-grid .sf73-listing .eyebrow{order:-1;letter-spacing:.11em;font-size:10px!important;opacity:.8}
+#station-grid .sf73-listing h3,#ship-grid .sf73-listing h3{font-size:clamp(17px,1.65vw,23px)!important;line-height:1.25!important;margin:0!important;min-height:2.4em}
+.sf73-station-specs,.sf73-ship-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:3px}
+.sf73-metric{min-width:0;padding:9px 10px;border:1px solid #294c67;background:#0b1c2e;border-radius:7px;display:flex;flex-direction:column;gap:4px}
+.sf73-metric-label{font-size:10px;color:#88b2cc;letter-spacing:.04em}
+.sf73-metric-value{font-size:12px;color:#e3f6ff;font-weight:600;overflow-wrap:anywhere}
+#station-grid .sf6-station-btn,#ship-grid .sf7-open,#ship-grid .sf-details-btn{width:100%!important;min-height:42px!important;margin-top:auto!important;background:linear-gradient(90deg,#125477,#176e93)!important;border:1px solid #5cc8f4!important;border-radius:7px!important;color:#ecfaff!important;font-size:12px!important;font-weight:700!important;cursor:pointer}
+#station-grid .sf6-station-btn:hover,#ship-grid .sf7-open:hover,#ship-grid .sf-details-btn:hover{filter:brightness(1.17)}
+#station-grid .sf73-listing .sf73-station-specs{margin-bottom:5px}
+#ship-grid .sf73-ship .ship-image{width:100%!important;aspect-ratio:16/9!important;height:auto!important;overflow:hidden;border-radius:8px}
+#ship-grid .sf73-ship .ship-image img{width:100%!important;height:100%!important;object-fit:contain!important}
+#ship-grid .sf73-ship .sf7-summary{width:100%}
+#language{font-size:12px!important;min-width:35px!important;width:35px!important;height:30px!important;min-height:30px!important;padding:0 5px!important;line-height:28px!important;border-radius:5px!important;flex-shrink:0!important}
+.sf73-dialog{width:min(920px,calc(100vw - 28px));max-height:88vh;overflow:auto;background:#081522;color:#e9f8ff;border:1px solid #4388ad;border-radius:13px;padding:0;box-shadow:0 25px 90px #000b}
+.sf73-dialog::backdrop{background:#010710d9;backdrop-filter:blur(5px)}
+.sf73-dialog-head{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#10273b;color:#8cddff;font:600 11px monospace;letter-spacing:.1em;position:sticky;top:0;z-index:2;border-bottom:1px solid #3a7190}
+.sf73-close{background:transparent;color:#e8faff;border:1px solid #5486a2;border-radius:5px;padding:4px 11px;cursor:pointer;font-size:22px}
+.sf73-dialog-body{padding:20px;display:flex;flex-direction:column;gap:16px}
+.sf73-detail-photo{width:100%;max-height:420px;object-fit:contain;background:#06111d;border:1px solid #2d5872;border-radius:9px}
+.sf73-detail-title small{color:#7ed7ff;letter-spacing:.08em}.sf73-detail-title h2{margin:6px 0;font-size:clamp(24px,4vw,36px)}
+.sf73-section{margin:5px 0 0;color:#9be2ff;font-size:15px}
+.sf73-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sf73-footnote{font-size:12px;color:#95aec1;line-height:1.5}
+@media(max-width:950px){#station-grid.cards,#ship-grid.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sf73-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#station-grid.cards,#ship-grid.cards{grid-template-columns:1fr!important}.sf73-detail-grid{grid-template-columns:1fr 1fr}.sf73-dialog-body{padding:12px}}
+@media(prefers-reduced-motion:reduce){.sf73-listing,.sf73-photo img{transition:none!important;transform:none!important}}
