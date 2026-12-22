@@ -1,0 +1,10 @@
+/* Starforge V7.9.1: conservative layout/accessibility fixes. */
+#sf75-modal.sf79-active{max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important}
+#sf75-modal.sf79-active .sf75-content{min-height:0;scrollbar-gutter:stable}
+#sf75-modal .sf79-metric strong{font-variant-numeric:tabular-nums}
+#sf75-modal .sf79-panel summary:focus-visible,#sf75-modal .sf75-close:focus-visible,.sf-station-image:focus-visible{outline:2px solid #87e2ff;outline-offset:3px}
+#sf75-modal .sf79-panel summary:hover{background:#12354c}
+#sf75-modal .sf79-photo img{object-fit:contain;image-rendering:auto}
+@media(max-width:700px){#sf75-modal .sf79-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#sf75-modal .sf79-metric{padding:9px}#sf75-modal .sf79-panel .sf75-spec{gap:8px}#sf75-modal .sf79-panel .sf75-spec strong{max-width:48vw}}
+@media(max-width:370px){#sf75-modal .sf79-metrics{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#sf75-modal .sf79-panel summary{transition:none!important}}

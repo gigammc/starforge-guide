@@ -1,4 +1,4 @@
-/* Starforge station images â€“ additive layer for V5/V6 */
+/* Starforge station images – additive layer for V5/V6 */
 (()=>{'use strict';
  const names={
   'Starforge Citadel':'citadel.jpg',
@@ -12,7 +12,7 @@
    const title=card.querySelector('h3')?.textContent?.trim();
    if(!title||!names[title]||card.querySelector('.sf-station-image'))return;
    const wrap=document.createElement('button');wrap.type='button';wrap.className='sf-station-image';
-   wrap.setAttribute('aria-label',(de()?'Stationsbild vergrÃ¶ÃŸern: ':'Enlarge station image: ')+title);
+   wrap.setAttribute('aria-label',(de()?'Stationsbild vergrößern: ':'Enlarge station image: ')+title);
    const img=document.createElement('img');img.src='bilder/stationen/'+names[title];img.alt=title;img.loading='lazy';
    img.addEventListener('error',()=>{wrap.hidden=true;});
    wrap.append(img);wrap.addEventListener('click',()=>show(title,img.src));card.insertBefore(wrap,card.firstChild);
@@ -21,7 +21,7 @@
  function show(name,src){
   let dialog=document.getElementById('sf-station-photo');
   if(!dialog){dialog=document.createElement('dialog');dialog.id='sf-station-photo';dialog.className='sf-station-photo';
-   dialog.innerHTML='<div class="sf-station-photo-head"><strong></strong><button type="button" aria-label="SchlieÃŸen">Ã—</button></div><img alt=""><p></p>';
+   dialog.innerHTML='<div class="sf-station-photo-head"><strong></strong><button type="button" aria-label="Schließen">×</button></div><img alt=""><p></p>';
    dialog.querySelector('button').addEventListener('click',()=>dialog.close());
    dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});document.body.append(dialog);
   }
