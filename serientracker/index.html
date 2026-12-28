@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Persönliche Serienbibliothek mit Folgencheckliste und lokal gespeichertem Fortschritt.">
+  <title>SerienTracker – Meine Serien</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./catalog.js"></script>
+  <script defer src="./tracker-core.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="./" aria-label="SerienTracker Startseite">
+        <span class="brand-mark" aria-hidden="true"><span>▶</span></span>
+        <span>SerienTracker</span>
+      </a>
+      <div class="top-actions">
+        <span id="saveStatus" class="save-status" role="status" aria-live="polite">Lokal gespeichert</span>
+        <button id="backupBtn" class="button subtle" type="button">Sicherung</button>
+        <button id="newSeries" class="button primary" type="button"><span aria-hidden="true">+</span> Serie</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="overview" aria-label="Bibliotheksübersicht">
+      <div class="overview-title"><h1>Meine Serien</h1><p>Deine Watchlist und dein Fortschritt an einem Ort.</p></div>
+      <div class="metric"><span>Serien</span><strong id="metricSeries">–</strong></div>
+      <div class="metric"><span>Folgen gesehen</span><strong id="metricEpisodes">–</strong></div>
+      <div class="metric"><span>Abgeschlossen</span><strong id="metricDone">–</strong></div>
+    </section>
+    <div class="workspace">
+      <aside class="library" aria-label="Serienbibliothek">
+        <div class="library-head"><h2>Bibliothek</h2><span id="libraryCount" class="muted"></span></div>
+        <label class="sr-only" for="search">Serie suchen</label>
+        <input id="search" class="search" type="search" placeholder="Serie suchen …" autocomplete="off">
+        <div class="tabs library-tabs" role="group" aria-label="Serien filtern">
+          <button type="button" data-library-filter="all" aria-pressed="true">Alle</button>
+          <button type="button" data-library-filter="active" aria-pressed="false">Läuft</button>
+          <button type="button" data-library-filter="open" aria-pressed="false">Offen</button>
+          <button type="button" data-library-filter="done" aria-pressed="false">Fertig</button>
+        </div>
+        <div class="series-list" id="seriesList"></div>
+      </aside>
+      <section id="detail" class="detail" aria-label="Folgen der ausgewählten Serie">
+        <div id="noSeries" class="empty" hidden><h2>Keine Serie ausgewählt</h2><p>Wähle eine Serie oder füge eine neue hinzu.</p><button id="emptyAdd" type="button" class="button primary">Serie hinzufügen</button></div>
+        <div id="seriesDetail" hidden>
+          <div class="detail-header">
+            <div class="series-heading">
+              <p id="seriesMeta" class="eyebrow"></p>
+              <h2 id="seriesTitle" class="series-title"></h2>
+            </div>
+            <span id="seriesStatus" class="status"></span>
+          </div>
+          <div class="dashboard">
+            <div class="progress-box">
+              <span class="muted">Fortschritt der Serie</span>
+              <div class="progress-label"><strong id="seriesPercent">0 %</strong><span id="seriesCount">0 / 0</span></div>
+              <progress id="seriesProgress" max="1" value="0" aria-label="Fortschritt der Serie"></progress>
+            </div>
+            <div class="next-box">
+              <span id="nextLabel" class="muted">Als Nächstes</span>
+              <strong id="nextTitle"></strong>
+              <button id="nextWatched" class="button primary" type="button">Folge abhaken</button>
+            </div>
+          </div>
+          <div class="episode-toolbar">
+            <div class="season-control">
+              <label class="sr-only" for="seasonSelect">Staffel auswählen</label>
+              <select id="seasonSelect" aria-label="Staffel auswählen"></select>
+              <button type="button" id="addSeason" class="button subtle" title="Staffel hinzufügen">+ Staffel</button>
+            </div>
+            <div class="tabs" role="group" aria-label="Folgen filtern">
+              <button type="button" data-episode-filter="all" aria-pressed="true">Alle</button>
+              <button type="button" data-episode-filter="open" aria-pressed="false">Offen</button>
+              <button type="button" data-episode-filter="done" aria-pressed="false">Gesehen</button>
+            </div>
+          </div>
+          <div class="season-summary">
+            <span id="seasonCount"></span>
+            <div class="season-actions">
+              <button id="markSeason" type="button" class="text-button">Staffel abhaken</button>
+              <button id="resetSeason" type="button" class="text-button">Zurücksetzen</button>
+            </div>
+          </div>
+          <ul id="episodeList" class="episodes"></ul>
+          <div id="episodeEmpty" class="empty mini" hidden></div>
+          <a id="sourceLink" class="source" target="_blank" rel="noopener noreferrer" hidden>Quelle der Episodentitel</a>
+        </div>
+      </section>
+    </div>
+    <footer>SerienTracker V1.0.0 · Dein Fortschritt bleibt in diesem Browser. <span>Keine Anmeldung erforderlich.</span></footer>
+  </main>
+
+  <dialog id="editDialog" aria-labelledby="dialogTitle">
+    <form id="editForm">
+      <div class="dialog-head"><h2 id="dialogTitle">Serie hinzufügen</h2><button class="close" type="button" data-close="editDialog" aria-label="Schließen">×</button></div>
+      <div id="seriesFields">
+        <label for="fieldTitle">Serientitel</label><input id="fieldTitle" maxlength="200" required placeholder="z. B. Girls und Panzer">
+        <div class="two-fields"><div><label for="fieldYear">Jahr (optional)</label><input id="fieldYear" maxlength="30" placeholder="2012"></div><div><label for="fieldGenre">Genre (optional)</label><input id="fieldGenre" maxlength="80" placeholder="Anime"></div></div>
+      </div>
+      <div class="two-fields"><div><label for="fieldSeason">Staffelnummer</label><input id="fieldSeason" type="number" min="1" max="999" value="1" required></div><div><label for="fieldCount">Anzahl Folgen</label><input id="fieldCount" type="number" min="1" max="1000" value="12" required></div></div>
+      <label for="fieldTitles">Episodentitel (optional)</label>
+      <textarea id="fieldTitles" rows="5" placeholder="Ein Titel pro Zeile. Leer lassen für Folge 1, Folge 2, …"></textarea>
+      <p class="form-help">Eigene Serien und Staffeln werden zusammen mit deinem Fortschritt lokal gespeichert.</p>
+      <p id="formError" class="error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button subtle" data-close="editDialog">Abbrechen</button><button type="submit" class="button primary">Hinzufügen</button></div>
+    </form>
+  </dialog>
+  <dialog id="backupDialog" aria-labelledby="backupTitle">
+    <div class="dialog-head"><h2 id="backupTitle">Fortschritt sichern</h2><button class="close" type="button" data-close="backupDialog" aria-label="Schließen">×</button></div>
+    <p>Speichere eine Sicherungsdatei mit deinen abgehakten Folgen und selbst hinzugefügten Serien. Damit kannst du deinen Stand in einem anderen Browser oder nach dem Löschen von Browserdaten wiederherstellen.</p>
+    <div class="backup-actions">
+      <button type="button" class="button primary" id="exportBackup">Sicherung herunterladen</button>
+      <button type="button" class="button subtle" id="importBackup">Sicherung wiederherstellen</button>
+      <input type="file" id="backupFile" accept=".json,application/json" hidden>
+    </div>
+    <p id="backupMessage" class="form-help" role="status" aria-live="polite"></p>
+  </dialog>
+  <noscript><div class="noscript">Bitte JavaScript aktivieren, um den SerienTracker zu nutzen.</div></noscript>
+</body>
+</html>
