@@ -78,3 +78,23 @@ dialog label{display:block;font-weight:650;color:var(--muted);font-size:.82rem;m
 @media(max-width:700px){.top-inner,.shell{width:calc(100% - 24px)}.top-inner{height:60px}.brand{font-size:1rem;gap:7px}.brand-mark{width:29px;height:29px}.save-status{display:none}.save-status.warning{display:inline-block;max-width:104px;white-space:normal;font-size:.64rem}.top-actions .button{padding:7px 8px;font-size:.77rem}.shell{padding-top:17px}.overview{gap:7px;margin-bottom:14px}.overview-title h1{font-size:1.65rem}.metric{padding:10px;min-height:73px}.metric span{font-size:.7rem}.metric strong{font-size:1.3rem}.workspace{grid-template-columns:1fr;gap:12px}.library{position:static;max-height:unset;padding:12px}.series-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));max-height:250px;overflow:auto}.detail{padding:14px}.dashboard{gap:8px}.progress-box,.next-box{padding:10px}.episode{min-height:55px}.series-title{font-size:1.5rem}.status{font-size:.68rem}.episode-toolbar{gap:8px}.tabs button{padding:5px 8px}.next-box strong{font-size:.78rem}.progress-label strong{font-size:1.6rem}}
 @media(max-width:365px){.dashboard{grid-template-columns:1fr}.overview-title p{font-size:.78rem}.metric span{font-size:.65rem}.brand-mark{display:none}.top-inner{gap:5px}.top-actions{gap:4px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Lokale Anmeldung und Kontoverwaltung */
+.auth-shell{min-height:calc(100vh - 66px);display:grid;place-items:start center;padding:55px 16px 30px}
+.auth-panel{width:min(100%,440px);padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--shadow)}
+.auth-symbol{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--accent);color:#11282b;margin-bottom:16px}
+.auth-panel h1{font-size:clamp(1.45rem,4vw,1.9rem);line-height:1.16;letter-spacing:-.04em}
+.auth-subtitle{color:var(--muted);font-size:.87rem;line-height:1.5;margin:8px 0 18px}
+.auth-tabs{margin-bottom:14px}.auth-tabs button{flex:1}
+.auth-panel label{display:block;color:var(--muted);font-size:.83rem;font-weight:650;margin:12px 0 6px}
+.auth-panel input:not([type=checkbox]){width:100%;min-height:43px}
+.auth-panel .check-line{display:flex;align-items:flex-start;gap:8px;font-size:.78rem;line-height:1.4;margin-top:12px}
+.check-line input{width:18px;height:18px;min-height:18px;padding:0;accent-color:var(--accent);margin:2px 0;flex:none}
+.auth-submit{width:100%;margin-top:17px;min-height:44px}
+.local-info{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;color:var(--muted);font-size:.76rem;line-height:1.5}
+.local-info strong{color:var(--text)}
+#accountBtn{max-width:170px;overflow:hidden;text-overflow:ellipsis;display:block}
+#fieldScope{width:100%}
+@media(max-width:700px){.auth-shell{padding:27px 12px}.auth-panel{padding:19px}.top-actions{min-width:0}.top-actions #accountBtn{max-width:90px}.save-status.warning{display:none}.save-status.warning+button{color:#ffd497}}
+@media(max-width:385px){.top-actions #accountBtn{max-width:75px}.top-inner{width:calc(100% - 16px)}.top-actions{gap:4px}.top-actions .button{padding:6px;font-size:.74rem}.brand{font-size:.9rem}.brand-mark{display:none}}
+.save-alert{padding:10px 12px;border:1px solid #80613d;background:#382c22;color:#ffe0ac;border-radius:10px;font-size:.81rem;line-height:1.4;margin-bottom:12px;overflow-wrap:anywhere}

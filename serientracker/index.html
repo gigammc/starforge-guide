@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="description" content="Persönliche Serienbibliothek mit Folgencheckliste und lokal gespeichertem Fortschritt.">
   <title>SerienTracker – Meine Serien</title>
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./catalog.js"></script>
   <script defer src="./tracker-core.js"></script>
+  <script defer src="./local-db.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body>
@@ -18,14 +20,44 @@
         <span class="brand-mark" aria-hidden="true"><span>▶</span></span>
         <span>SerienTracker</span>
       </a>
-      <div class="top-actions">
+      <div class="top-actions" id="accountActions" hidden>
+        <button id="accountBtn" class="button subtle" type="button" aria-label="Mein Profil">Profil</button>
         <span id="saveStatus" class="save-status" role="status" aria-live="polite">Lokal gespeichert</span>
         <button id="backupBtn" class="button subtle" type="button">Sicherung</button>
         <button id="newSeries" class="button primary" type="button"><span aria-hidden="true">+</span> Serie</button>
       </div>
     </div>
   </header>
-  <main class="shell">
+  <main class="auth-shell" id="authView">
+    <section class="auth-panel" aria-labelledby="authHeading">
+      <div class="auth-symbol" aria-hidden="true">▶</div>
+      <h1 id="authHeading">Willkommen beim SerienTracker</h1>
+      <p class="auth-subtitle">Melde dich bei deinem lokalen Konto an oder erstelle ein neues.</p>
+      <div class="tabs auth-tabs" role="group" aria-label="Kontozugriff">
+        <button type="button" data-auth-mode="login" aria-pressed="true">Anmelden</button>
+        <button type="button" data-auth-mode="register" aria-pressed="false">Registrieren</button>
+      </div>
+      <p id="accountHint" class="form-help" aria-live="polite"></p>
+      <form id="authForm">
+        <label for="authName">Benutzername</label>
+        <input id="authName" list="profilesList" name="username" autocapitalize="off" spellcheck="false" autocomplete="username" maxlength="32" required placeholder="z. B. Gigammc">
+        <datalist id="profilesList"></datalist>
+        <label for="authPassword">Passwort</label>
+        <input id="authPassword" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+        <div id="confirmField" hidden>
+          <label for="authConfirm">Passwort wiederholen</label>
+          <input id="authConfirm" type="password" autocomplete="new-password" maxlength="256">
+          <p class="form-help">Mindestens 10 Zeichen. Wähle ein eigenes Passwort. Es gibt keine Online-Passwortwiederherstellung.</p>
+        </div>
+        <label id="legacyField" class="check-line" hidden><input type="checkbox" id="legacyImport" checked> Bisherigen lokalen Fortschritt übernehmen und die alte unverschlüsselte Kopie nach erfolgreicher Übernahme löschen.</label>
+        <p id="authError" class="error" role="alert" hidden></p>
+        <button type="submit" class="button primary auth-submit" id="authSubmit" disabled>Wird geladen …</button>
+      </form>
+      <p class="local-info"><strong>Nur auf diesem Browser.</strong> Deine Konten und der Fortschritt werden lokal in IndexedDB gespeichert. Es gibt keinen Server, keinen Cloud-Abgleich und keine E-Mail-Registrierung.</p>
+    </section>
+  </main>
+  <main class="shell" id="appView" hidden>
+    <div id="saveAlert" class="save-alert" role="alert" hidden></div>
     <section class="overview" aria-label="Bibliotheksübersicht">
       <div class="overview-title"><h1>Meine Serien</h1><p>Deine Watchlist und dein Fortschritt an einem Ort.</p></div>
       <div class="metric"><span>Serien</span><strong id="metricSeries">–</strong></div>
@@ -92,7 +124,7 @@
         </div>
       </section>
     </div>
-    <footer>SerienTracker V1.0.0 · Dein Fortschritt bleibt in diesem Browser. <span>Keine Anmeldung erforderlich.</span></footer>
+    <footer>SerienTracker V1.1.0 · Lokale, verschlüsselte Profile. <span>Keine externe Datenbank.</span></footer>
   </main>
 
   <dialog id="editDialog" aria-labelledby="dialogTitle">
@@ -105,20 +137,34 @@
       <div class="two-fields"><div><label for="fieldSeason">Staffelnummer</label><input id="fieldSeason" type="number" min="1" max="999" value="1" required></div><div><label for="fieldCount">Anzahl Folgen</label><input id="fieldCount" type="number" min="1" max="1000" value="12" required></div></div>
       <label for="fieldTitles">Episodentitel (optional)</label>
       <textarea id="fieldTitles" rows="5" placeholder="Ein Titel pro Zeile. Leer lassen für Folge 1, Folge 2, …"></textarea>
-      <p class="form-help">Eigene Serien und Staffeln werden zusammen mit deinem Fortschritt lokal gespeichert.</p>
+      <div id="scopeField" hidden><label for="fieldScope">Sichtbarkeit</label><select id="fieldScope"><option value="private">Nur mein Profil</option><option value="shared">Gemeinsamer Katalog (dieser Browser)</option></select></div>
+      <p class="form-help">Dein Fortschritt bleibt unabhängig von der Katalogauswahl privat.</p>
       <p id="formError" class="error" role="alert" hidden></p>
       <div class="dialog-actions"><button type="button" class="button subtle" data-close="editDialog">Abbrechen</button><button type="submit" class="button primary">Hinzufügen</button></div>
     </form>
   </dialog>
   <dialog id="backupDialog" aria-labelledby="backupTitle">
     <div class="dialog-head"><h2 id="backupTitle">Fortschritt sichern</h2><button class="close" type="button" data-close="backupDialog" aria-label="Schließen">×</button></div>
-    <p>Speichere eine Sicherungsdatei mit deinen abgehakten Folgen und selbst hinzugefügten Serien. Damit kannst du deinen Stand in einem anderen Browser oder nach dem Löschen von Browserdaten wiederherstellen.</p>
+    <p>Speichere eine JSON-Sicherung deiner abgehakten Folgen und der Serien aus deiner Bibliothek. Du kannst sie nach der Anmeldung in einem anderen Browser wiederherstellen. Die Sicherung ist nicht verschlüsselt: Bewahre sie privat auf.</p>
     <div class="backup-actions">
       <button type="button" class="button primary" id="exportBackup">Sicherung herunterladen</button>
       <button type="button" class="button subtle" id="importBackup">Sicherung wiederherstellen</button>
       <input type="file" id="backupFile" accept=".json,application/json" hidden>
     </div>
     <p id="backupMessage" class="form-help" role="status" aria-live="polite"></p>
+  </dialog>
+  <dialog id="accountDialog" aria-labelledby="accountTitle">
+    <div class="dialog-head"><h2 id="accountTitle">Mein lokales Profil</h2><button class="close" type="button" data-close="accountDialog" aria-label="Schließen">×</button></div>
+    <p id="profileDescription"></p>
+    <p class="form-help">Der Administrator des ersten Kontos kann den gemeinsamen Katalog in diesem Browser ergänzen. Das ist keine serverseitige Benutzerverwaltung.</p>
+    <form id="passwordForm">
+      <label for="currentPassword">Bisheriges Passwort</label><input id="currentPassword" type="password" required autocomplete="current-password" maxlength="256">
+      <label for="newPassword">Neues Passwort</label><input id="newPassword" type="password" required autocomplete="new-password" minlength="10" maxlength="256">
+      <label for="newPasswordConfirm">Neues Passwort wiederholen</label><input id="newPasswordConfirm" type="password" required autocomplete="new-password" minlength="10" maxlength="256">
+      <div class="dialog-actions"><button type="submit" class="button subtle" id="changePassword">Passwort ändern</button></div>
+    </form>
+    <p id="accountMessage" class="form-help" role="status" aria-live="polite"></p>
+    <div class="dialog-actions"><button id="logoutBtn" class="button primary" type="button">Abmelden</button></div>
   </dialog>
   <noscript><div class="noscript">Bitte JavaScript aktivieren, um den SerienTracker zu nutzen.</div></noscript>
 </body>
