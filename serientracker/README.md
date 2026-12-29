@@ -1,6 +1,28 @@
-# SerienTracker V1.1.0 – Lokale Benutzerkonten
+# SerienTracker V1.1.1 – Girls und Panzer
 
-Eine erweiterbare Serienbibliothek für GitHub Pages. Ohne Server, Supabase, Firebase, externe Bibliotheken, API-Schlüssel oder Online-Datenbank. Enthalten ist **The Magnificent Kotobuki** (2019), Staffel 1 mit allen 12 deutschen Episodentiteln.
+Eine erweiterbare Serienbibliothek für GitHub Pages. Ohne Server, Supabase, Firebase, externe Bibliotheken, API-Schlüssel oder Online-Datenbank. Enthalten ist **The Magnificent Kotobuki** (2019), Staffel 1 mit allen 12 deutschen Episodentiteln, sowie **Girls und Panzer** mit 26 Einträgen in empfohlener Schau-Reihenfolge.
+
+## Update von V1.1.0 auf V1.1.1
+
+1. Im bisherigen Browser anmelden und vorsichtshalber eine JSON-Sicherung herunterladen. Die Sicherung privat behalten.
+2. ZIP entpacken und die sechs Webdateien (`index.html`, `styles.css`, `catalog.js`, `tracker-core.js`, `local-db.js`, `app.js`) im bestehenden GitHub-Pages-Ordner ersetzen.
+3. Dieselbe Website-Adresse im selben Browser wieder öffnen (gegebenenfalls Strg+F5). Kein neues Benutzerkonto nötig.
+4. Links **Girls und Panzer** auswählen. Der nächste offene Eintrag erscheint automatisch in der richtigen Reihenfolge.
+
+Die Datenbank, Verschlüsselung, Profil- und bisherigen Katalog-IDs sind unverändert. Identische IDs werden beim Laden zusammengeführt; eine manuell angelegte Serie mit anderer ID bleibt unangetastet.
+
+### Girls und Panzer – empfohlene Reihenfolge
+
+- TV-Folgen 1–7 (optional Rückblick 5.5 nach Folge 5).
+- **This is the Real Anzio Battle!**: nach Folge 7. Die Szene nach dem Abspann bitte erst nach Folge 12 anschauen (Spoiler).
+- TV-Folgen 8–12 (optional Rückblick 10.5 nach Folge 10).
+- Die sechs Bonus-OVAs der OVA-Collection (optional).
+- **Girls und Panzer: Der Film** (2015).
+- **Girls und Panzer: Das Finale**, Teil 1–4, aufsteigend.
+
+Die 26 Einträge enthalten die acht optionalen Rückblicke und Bonus-OVAs; auch sie lassen sich einzeln abhaken. Die OVA-Sammlung spielt teilweise während der TV-Handlung, ist aber für eine spoilerarme Erstsichtung als Block nach Folge 12 angeordnet. Teil 5 ist für das erste Halbjahr 2027 auf Deutsch angekündigt; Teil 6 hat noch keinen bestätigten deutschen Termin. Beide sind deshalb vorerst nicht im Fortschrittszähler enthalten. Bei einer Erweiterung werden neue IDs ergänzt. Weitere Specials und Ableger ohne bestätigte deutsche Vertonung wurden nicht eingerechnet. Informationsstand: 29.12.2026.
+
+Quellen für die Episodentitel: https://www.fernsehserien.de/girls-und-panzer/episodenguide
 
 ## Update von V1.0.0
 

@@ -16,17 +16,19 @@
     const episodes=s.episodes.map((e,i)=>{
       if(!isPlain(e))throw new Error("Ungültige Folge");
       const eid=id(e.id);if(seen.has(eid))throw new Error("Doppelte Folgen-ID");seen.add(eid);
-      return {id:eid,title:clean(e.title,300)||"Folge "+(i+1)};
+      const label=clean(e.label,80),note=clean(e.note,600);
+      return {id:eid,title:clean(e.title,300)||"Folge "+(i+1),...(label?{label}:{}),...(note?{note}:{})};
     });
-    return {id:sid,number:s.number,episodes};
+    const label=clean(s.label,80);
+    return {id:sid,number:s.number,episodes,...(label?{label}:{})};
   }
   function normalizeSeries(s){
     if(!isPlain(s)||!clean(s.title)||!Array.isArray(s.seasons)||!s.seasons.length||s.seasons.length>999)throw new Error("Ungültige Serie");
     const seen=new Set(),numbers=new Set();
     const seasons=s.seasons.map(normalizeSeason);
     for(const season of seasons){if(seen.has(season.id)||numbers.has(season.number))throw new Error("Doppelte Staffel");seen.add(season.id);numbers.add(season.number);}
-    const src=clean(s.source,1000);
-    return {id:id(s.id),title:clean(s.title),year:clean(s.year,30),genre:clean(s.genre,80),source:/^https?:\/\//i.test(src)?src:"",seasons};
+    const src=clean(s.source,1000),note=clean(s.note,1000);
+    return {id:id(s.id),title:clean(s.title),year:clean(s.year,30),genre:clean(s.genre,80),source:/^https?:\/\//i.test(src)?src:"",seasons,...(note?{note}:{})};
   }
   function normalizeList(list){
     if(!Array.isArray(list)||list.length>5000)throw new Error("Ungültige Serienliste");

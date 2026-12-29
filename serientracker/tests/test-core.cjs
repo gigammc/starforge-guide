@@ -5,7 +5,9 @@ const path=require("node:path");
 const C=require("../tracker-core.js");
 const context={window:{}};
 vm.runInNewContext(fs.readFileSync(path.join(__dirname,"../catalog.js"),"utf8"),context);
-const catalog=C.normalizeList(JSON.parse(JSON.stringify(context.window.SERIEN_KATALOG)));
+const fullCatalog=C.normalizeList(JSON.parse(JSON.stringify(context.window.SERIEN_KATALOG)));
+assert.equal(fullCatalog.length,2);
+const catalog=fullCatalog.filter(s=>s.id==="the-magnificent-kotobuki");
 assert.equal(catalog.length,1);
 assert.equal(catalog[0].seasons[0].episodes.length,12);
 const s=catalog[0],season=s.seasons[0],state=C.emptyState();
@@ -48,3 +50,32 @@ const withPublishedCustom=C.merge([...newCatalog,sameCustom],state.additions);
 assert.equal(withPublishedCustom.length,2);assert.equal(C.progress(withPublishedCustom[1],watched).done,1);
 assert.equal(withPublishedCustom[1].seasons[0].episodes[0].title,"Offizieller Name");
 console.log("PASS: Katalog, 12 Folgen, Watchlist, nächste Folge, Staffeln, Status, Update-Merge, IDs, Backup, Eingabeprüfung.");
+
+// Girls und Panzer: Reihenfolge, Metadaten, bestehende Fortschritte und Erweiterbarkeit.
+const girls=fullCatalog.find(s=>s.id==="girls-und-panzer"),gs=girls.seasons[0];
+assert.equal(gs.label,"Schau-Reihenfolge");
+assert.equal(gs.episodes.length,26);
+assert.equal(new Set(gs.episodes.map(e=>e.id)).size,26);
+assert.deepEqual(gs.episodes.map(e=>e.id),[
+  "e1","e2","e3","e4","e5","recap-55","e6","e7","anzio","e8","e9","e10","recap-105","e11","e12",
+  "ova-1","ova-2","ova-3","ova-4","ova-5","ova-6","der-film","finale-1","finale-2","finale-3","finale-4"
+]);
+assert.match(gs.episodes.find(e=>e.id==="anzio").note,/Abspann.*Folge 12/);
+assert.match(girls.note,/2027/);
+const guPState=C.emptyState();
+for(const e of gs.episodes){
+  const next=C.progress(girls,guPState.watched).next;
+  assert.equal(next.episode.id,e.id);
+  guPState.watched[C.episodeKey(girls,gs,e)]=true;
+}
+assert.equal(C.progress(girls,guPState.watched).status,"done");
+assert.equal(C.progress(girls,guPState.watched).percent,100);
+assert.equal(C.progress(girls,guPState.watched).next,null);
+// Mit einer vorher selbst angelegten TV-Staffel bleiben Folgen-IDs identisch.
+const upgraded=C.merge(fullCatalog,[custom]);
+assert.equal(upgraded.length,2);
+assert.equal(C.progress(upgraded[1],watched).done,1);
+assert.equal(upgraded[1].seasons[0].episodes.length,26);
+const backupState={...C.emptyState(),additions:[girls]};
+assert.deepEqual(C.importState(JSON.parse(JSON.stringify(C.exportState(backupState)))),backupState);
+console.log("PASS: Girls und Panzer – 26 Einträge, richtige Schau-Reihenfolge, nächste Folge/Film, Metadaten und Altfortschritt.");

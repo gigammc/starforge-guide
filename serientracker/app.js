@@ -128,7 +128,7 @@ $("logoutBtn").addEventListener("click",async()=>{
     session=null;state=C.emptyState();library=[];shared={revision:0,series:[]};
     $("appView").hidden=true;$("accountActions").hidden=true;$("accountDialog").close();$("authView").hidden=false;
     $("seriesList").replaceChildren();$("episodeList").replaceChildren();$("seasonSelect").replaceChildren();$("editForm").reset();
-    for(const id of ["seriesTitle","nextTitle","seriesMeta","seriesCount","seriesPercent","seriesStatus","seasonCount","metricEpisodes","metricSeries","metricDone","libraryCount"])$(id).textContent="";
+    for(const id of ["seriesTitle","nextTitle","nextNote","seriesNote","seriesMeta","seriesCount","seriesPercent","seriesStatus","seasonCount","metricEpisodes","metricSeries","metricDone","libraryCount"])$(id).textContent="";
     $("seriesProgress").value=0;$("sourceLink").removeAttribute("href");
     $("passwordForm").reset();$("authName").value=name;readLegacy();await loadProfiles();setAuthMode("login");
   }catch(e){setAuthError(e.message);}
@@ -181,29 +181,33 @@ function renderDetail(){
   const s=selected();$("noSeries").hidden=!!s;$("seriesDetail").hidden=!s;if(!s)return;
   const p=C.progress(s,state.watched),season=selectedSeason(s),sub=C.progress(s,state.watched,season.id);
   $("seriesTitle").textContent=s.title;
-  $("seriesMeta").textContent=[s.genre,s.year,s.seasons.length+" "+(s.seasons.length===1?"Staffel":"Staffeln")].filter(Boolean).join(" · ");
+  $("seriesMeta").textContent=[s.genre,s.year,(s.seasons[0].label||s.seasons.length+" "+(s.seasons.length===1?"Staffel":"Staffeln"))].filter(Boolean).join(" · ");
+  $("seriesNote").textContent=s.note||"";$("seriesNote").hidden=!s.note;
   $("seriesStatus").textContent=statusLabels[p.status];$("seriesStatus").className="status "+p.status;
   $("seriesPercent").textContent=p.percent+" %";$("seriesCount").textContent=p.done+" von "+p.total+" gesehen";
   $("seriesProgress").max=p.total||1;$("seriesProgress").value=p.done;
   $("nextLabel").textContent=p.next?"Als Nächstes":"Fertig!";
   if(p.next){
-    const base="Staffel "+p.next.season.number+" · Folge "+p.next.number;
+    const base=p.next.episode.label||("Staffel "+p.next.season.number+" · Folge "+p.next.number);
     $("nextTitle").textContent=p.next.episode.title==="Folge "+p.next.number?base:base+" – "+p.next.episode.title;
-  }else $("nextTitle").textContent="Alle Folgen gesehen.";
+  }else $("nextTitle").textContent=season.label?"Alle Einträge gesehen.":"Alle Folgen gesehen.";
+  $("nextNote").textContent=p.next?.episode.note||"";$("nextNote").hidden=!p.next?.episode.note;
+  $("nextWatched").textContent=p.next?.season.label?"Eintrag abhaken":"Folge abhaken";
   $("nextWatched").disabled=!p.next;
   const select=$("seasonSelect");select.replaceChildren();
-  for(const item of s.seasons){const opt=textEl("option","","Staffel "+item.number);opt.value=item.id;select.append(opt);}
+  for(const item of s.seasons){const opt=textEl("option","",item.label||"Staffel "+item.number);opt.value=item.id;select.append(opt);}
   select.value=season.id;
-  $("seasonCount").textContent=sub.done+" von "+sub.total+" Folgen gesehen";
+  $("seasonCount").textContent=sub.done+" von "+sub.total+(season.label?" Einträgen gesehen":" Folgen gesehen");
+  $("markSeason").textContent=season.label?"Alle abhaken":"Staffel abhaken";
   $("markSeason").disabled=sub.done===sub.total;$("resetSeason").disabled=sub.done===0;
-  const list=$("episodeList");list.replaceChildren();
+  const list=$("episodeList");list.replaceChildren();list.classList.toggle("ordered",!!season.label);
   let n=0;
   for(let i=0;i<season.episodes.length;i++){
     const e=season.episodes[i],key=C.episodeKey(s,season,e),checked=state.watched[key]===true;
     if(episodeFilter==="open"&&checked||episodeFilter==="done"&&!checked)continue;
     const li=textEl("li"),label=textEl("label","episode"+(checked?" done":"")+(p.next?.season.id===season.id&&p.next?.episode.id===e.id?" next-episode":""));
-    const num=textEl("span","ep-num",String(i+1).padStart(2,"0"));
-    const input=textEl("input");input.type="checkbox";input.checked=checked;input.setAttribute("aria-label","Staffel "+season.number+", Folge "+(i+1)+": "+e.title+" – gesehen");
+    const num=textEl("span",e.label?"ep-num ep-tag":"ep-num",e.label||String(i+1).padStart(2,"0"));
+    const input=textEl("input");input.type="checkbox";input.checked=checked;input.setAttribute("aria-label",(e.label||"Staffel "+season.number+", Folge "+(i+1))+": "+e.title+" – gesehen");
     input.addEventListener("change",()=>{
       if(input.checked)state.watched[key]=true;else delete state.watched[key];
       update();
@@ -213,7 +217,9 @@ function renderDetail(){
         if(current)current.focus({preventScroll:true});
       }
     });
-    label.append(num,textEl("span","ep-title",e.title),input);li.append(label);list.append(li);n++;
+    const copy=textEl("span","ep-copy");copy.append(textEl("span","ep-title",e.title));
+    if(e.note)copy.append(textEl("span","ep-note",e.note));
+    label.append(num,copy,input);li.append(label);list.append(li);n++;
   }
   $("episodeEmpty").hidden=n>0;$("episodeEmpty").textContent=episodeFilter==="done"?"Noch keine Folge gesehen.":"Keine offenen Folgen.";
   $("sourceLink").hidden=!s.source;if(s.source)$("sourceLink").href=s.source;
@@ -233,14 +239,14 @@ $("nextWatched").addEventListener("click",()=>{
 });
 $("markSeason").addEventListener("click",()=>{
   const s=selected(),season=selectedSeason(s);if(!season)return;
-  if(confirm("Alle Folgen von Staffel "+season.number+" als gesehen markieren?")){
+  if(confirm(season.label?"Alle Einträge dieser Liste als gesehen markieren?":"Alle Folgen von Staffel "+season.number+" als gesehen markieren?")){
     for(const ep of season.episodes)state.watched[C.episodeKey(s,season,ep)]=true;
     update();
   }
 });
 $("resetSeason").addEventListener("click",()=>{
   const s=selected(),season=selectedSeason(s);if(!season)return;
-  if(confirm("Fortschritt von Staffel "+season.number+" wirklich zurücksetzen?")){
+  if(confirm(season.label?"Fortschritt dieser Liste wirklich zurücksetzen?":"Fortschritt von Staffel "+season.number+" wirklich zurücksetzen?")){
     for(const ep of season.episodes)delete state.watched[C.episodeKey(s,season,ep)];
     update();
   }

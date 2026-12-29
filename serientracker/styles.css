@@ -98,3 +98,12 @@ dialog label{display:block;font-weight:650;color:var(--muted);font-size:.82rem;m
 @media(max-width:700px){.auth-shell{padding:27px 12px}.auth-panel{padding:19px}.top-actions{min-width:0}.top-actions #accountBtn{max-width:90px}.save-status.warning{display:none}.save-status.warning+button{color:#ffd497}}
 @media(max-width:385px){.top-actions #accountBtn{max-width:75px}.top-inner{width:calc(100% - 16px)}.top-actions{gap:4px}.top-actions .button{padding:6px;font-size:.74rem}.brand{font-size:.9rem}.brand-mark{display:none}}
 .save-alert{padding:10px 12px;border:1px solid #80613d;background:#382c22;color:#ffe0ac;border-radius:10px;font-size:.81rem;line-height:1.4;margin-bottom:12px;overflow-wrap:anywhere}
+
+/* Geordnete Schau-Liste für Serien mit Filmen und Specials. */
+.series-note{margin:0 0 12px;color:var(--muted);font-size:.82rem;line-height:1.55;border-left:2px solid #5e9d9b;padding:4px 10px}
+.episodes.ordered{grid-template-columns:1fr}
+.ep-copy{flex:1;min-width:0;display:block}
+.ep-copy .ep-title{display:block}
+.ep-tag{display:inline-block;flex:none;width:75px;border-radius:6px;border:1px solid var(--line);padding:4px 5px;text-align:center;color:#a6d9d2;font-size:.73rem;font-weight:650}
+.ep-note{display:block;font-size:.75rem;line-height:1.45;color:var(--muted);margin:3px 0 0;font-weight:400;overflow-wrap:anywhere}
+.ep-note[hidden],.series-note[hidden]{display:none}
